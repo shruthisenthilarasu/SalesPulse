@@ -1,0 +1,25 @@
+# SalesPulse Requirements
+
+# Database
+duckdb>=0.9.0
+
+# Optional: PostgreSQL support
+# psycopg2-binary>=2.9.0
+
+# Dashboard
+streamlit>=1.28.0
+pandas>=2.0.0
+plotly>=5.17.0
+
+# Forecasting (simple statistical methods - no heavy ML)
+# Note: Using only standard library math, no additional dependencies needed
+
+# CLI
+click>=8.1.0
+
+# Configuration
+pyyaml>=6.0.0
+
+# Testing
+pytest>=7.4.0
+

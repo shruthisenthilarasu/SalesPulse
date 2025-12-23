@@ -1,0 +1,56 @@
+# Custom SalesPulse Configuration Example
+# This file demonstrates custom metric definitions and dashboard settings
+
+metrics:
+  # Custom metric: Revenue per customer
+  revenue_per_customer:
+    name: revenue_per_customer
+    expression: SUM(revenue) / NULLIF(COUNT(DISTINCT customer_id), 0)
+    description: Average revenue per unique customer
+    dimensions:
+      - channel_type
+    grain: daily
+    table: orders
+
+  # Custom metric: Large orders (revenue > 1000)
+  large_order_count:
+    name: large_order_count
+    expression: COUNT(CASE WHEN revenue > 1000 THEN 1 END)
+    description: Number of orders with revenue greater than $1000
+    dimensions:
+      - channel_type
+    grain: daily
+    table: orders
+
+  # Custom metric: Total revenue with minimum threshold
+  total_revenue:
+    name: total_revenue
+    expression: SUM(revenue)
+    description: Total revenue across all orders
+    dimensions:
+      - channel_id
+      - channel_type
+      - product_id
+    grain: daily
+    table: orders
+
+# Dashboard configuration
+dashboard:
+  title: Custom Sales Analytics Dashboard
+  page_icon: "💰"
+  layout: wide
+  default_db_path: data/custom_sales.duckdb
+  default_time_grain: weekly
+  default_date_range_days: 90
+  auto_refresh_enabled: true
+  auto_refresh_interval_seconds: 120
+  max_display_rows: 50
+  chart_height: 500
+
+# Time grains
+time_grains:
+  - daily
+  - weekly
+  - monthly
+  - quarterly
+

@@ -1,0 +1,115 @@
+# SalesPulse Configuration
+# This file configures metrics, dashboard settings, and time grains.
+# Changes take effect at runtime - no code modifications needed.
+
+# Metric definitions
+# Each metric defines how to compute a KPI from the data warehouse
+metrics:
+  total_revenue:
+    name: total_revenue
+    expression: SUM(revenue)
+    description: Total revenue across all orders
+    dimensions:
+      - channel_id
+      - channel_type
+      - product_id
+      - customer_id
+    grain: daily
+    table: orders
+
+  avg_order_value:
+    name: avg_order_value
+    expression: AVG(revenue)
+    description: Average value per order
+    dimensions:
+      - channel_id
+      - channel_type
+      - product_id
+    grain: daily
+    table: orders
+
+  order_count:
+    name: order_count
+    expression: COUNT(*)
+    description: Total number of orders
+    dimensions:
+      - channel_id
+      - channel_type
+      - product_id
+      - customer_id
+    grain: daily
+    table: orders
+
+  total_quantity:
+    name: total_quantity
+    expression: SUM(quantity)
+    description: Total quantity of items sold
+    dimensions:
+      - channel_id
+      - channel_type
+      - product_id
+    grain: daily
+    table: orders
+
+  revenue_by_channel:
+    name: revenue_by_channel
+    expression: SUM(revenue)
+    description: Revenue broken down by sales channel
+    dimensions:
+      - channel_id
+      - channel_type
+    grain: daily
+    table: orders
+
+  unique_customers:
+    name: unique_customers
+    expression: COUNT(DISTINCT customer_id)
+    description: Number of unique customers
+    dimensions:
+      - channel_id
+      - channel_type
+    grain: daily
+    table: orders
+
+  unique_products:
+    name: unique_products
+    expression: COUNT(DISTINCT product_id)
+    description: Number of unique products sold
+    dimensions:
+      - channel_id
+      - channel_type
+    grain: daily
+    table: orders
+
+  customer_order_rate:
+    name: customer_order_rate
+    expression: COUNT(*) * 1.0 / NULLIF(COUNT(DISTINCT customer_id), 0)
+    description: Average orders per customer (proxy for conversion rate)
+    dimensions:
+      - channel_id
+      - channel_type
+    grain: daily
+    table: orders
+
+# Dashboard configuration
+dashboard:
+  title: SalesPulse Dashboard
+  page_icon: "📊"
+  layout: wide
+  default_db_path: data/salespulse.duckdb
+  default_time_grain: daily
+  default_date_range_days: 30
+  auto_refresh_enabled: false
+  auto_refresh_interval_seconds: 60
+  max_display_rows: 20
+  chart_height: 400
+
+# Available time grains for aggregation
+time_grains:
+  - hourly
+  - daily
+  - weekly
+  - monthly
+  - quarterly
+  - yearly
+
